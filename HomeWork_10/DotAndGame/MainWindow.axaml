@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:DotAndGame.Controls"
+        x:Class="DotAndGame.MainWindow"
+        Title="DotAndGame"
+        Width="1100"
+        Height="720"
+        MinWidth="760"
+        MinHeight="480">
+  <Grid RowDefinitions="Auto,*" Margin="14">
+    <Border Padding="10" CornerRadius="8" Background="#F1F3F5">
+      <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <TextBlock Text="Сервер" VerticalAlignment="Center" />
+        <TextBox x:Name="HostBox" Text="127.0.0.1" Width="140" />
+        <TextBlock Text="Порт" VerticalAlignment="Center" />
+        <TextBox x:Name="PortBox" Text="5000" Width="70" />
+        <TextBlock Text="Имя" VerticalAlignment="Center" />
+        <TextBox x:Name="NameBox" Watermark="Ваше имя" Width="140" />
+        <Button x:Name="ConnectButton" Content="Подключиться" Click="ConnectButton_OnClick" />
+        <Button x:Name="DisconnectButton" Content="Отключиться" Click="DisconnectButton_OnClick" IsEnabled="False" />
+        <TextBlock x:Name="StatusText" Text="Не подключено" VerticalAlignment="Center" Margin="8,0,0,0" />
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="2*,*" ColumnSpacing="12" Margin="0,12,0,0">
+      <Border Grid.Column="0" BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8" Padding="4">
+        <controls:GameFieldControl x:Name="GameField" />
+      </Border>
+
+      <Border Grid.Column="1" BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8" Padding="14">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Игроки" FontSize="22" FontWeight="SemiBold" />
+          <ItemsControl x:Name="PlayersList" />
+          <TextBlock x:Name="PointCountText" Text="Точек: 0" Foreground="Gray" />
+          <TextBlock Text="Нажмите на игровое поле, чтобы поставить точку."
+                     TextWrapping="Wrap" Foreground="Gray" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
